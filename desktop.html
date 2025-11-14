@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yohana Simon - Portfolio</title>
+    <link href='https://cdn.boxicons.com/3.0.3/fonts/basic/boxicons.min.css' rel='stylesheet'>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        text-decoration: none;
+        border: none;
+        font-family: "poppins", sans-serif;
+    }
+    :root{
+        --bg-color: #1f242d;
+        --second-bg-color: #323946;
+        --main-bg-color: #7cf03d;
+        --white-bg-color: #fff;
+        --disabled-bg-color: #fff3;
+    }
+    html{
+        font-size: 62.5%;
+    }
+    body{
+        color: var(--white-bg-color);
+        background: var(--bg-color);
+    }
+    header{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 2rem 9%;
+        background: var(--bg-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 100;
+        visibility: hidden;
+        opacity: 0;
+    }
+
+    header.active{
+        animation: show-header 1.5s linear forwards;
+        animation-delay: 1.2s;
+    }
+
+    @keyframes show-header {
+        100% {
+            visibility: visible;
+            opacity: 1;
+        }
+    }
+    .logo{
+        font-size: 3rem;
+        color: var(--white-bg-color);
+        font-weight: 700;
+    }
+    nav {
+        display: flex;
+        justify-content: flex-end;
+    }
+    nav a {
+        font-size: 2rem;
+        color: var(--white-bg-color); 
+        font-weight: 500;
+        margin-left: 3.5rem;
+        transition: .5s;
+    }
+    nav a:hover, 
+    nav a.active{
+        color: var(--main-bg-color);
+    }
+
+    #menu-icon{
+        font-size: 4rem; 
+        display: none;
+    }
+
+    .bars-box{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+    }
+
+    .bars-box .bar{
+        width: 100%;
+        height: 100%;
+        background: var(--bg-color);
+        animation:  hide-bars .5s ease-in-out both;
+        animation-delay: calc(.1s * var(--i));
+    }
+
+    .bars-box.active .bar{
+        animation: show-bars .5s ease-in-out both;
+        animation-delay: calc(.1s * var(--i));
+    }
+
+    @keyframes hide-bars{
+        0%{
+            transform: translateY(0);
+        }
+        100%{
+            transform: translateY(-100%);
+        }
+    }
+
+    @keyframes show-bars{
+        0%{
+            transform: translateY(-100%);
+        }
+        100%{
+            transform: translateY(0);
+        }
+    }
+
+    section{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 10rem 9% 2rem;
+    visibility: hidden;
+    opacity: 0;
+    overflow: auto;
+    /* Add these to ensure proper stacking and initial state */
+    top: 0;
+    left: 0;
+    transition: opacity 0.3s ease;
+}
+
+section.active{
+    visibility: visible;
+    opacity: 1;
+    /* Remove animation and use transition instead for better reliability */
+    animation: none; /* Remove if you want to use transition approach */
+}
+
+/* OR if you prefer to keep the animation, use this: */
+section.active{
+    animation: show-content 1.5s ease forwards;
+    animation-delay: 1.6s;
+}
+
+@keyframes show-content {
+    0% {
+        visibility: hidden;
+        opacity: 0;
+    }
+    1% {
+        visibility: visible;
+        opacity: 0;
+    }
+    100% {
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+    /* section{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        padding: 10rem 9% 2rem;
+        visibility: hidden;
+        opacity: 0;
+        overflow: auto;
+    }
+section.active{
+    animation: show-content 1.5s linear forwards;
+    animation-delay: 1.6s;
+}
+
+@keyframes show-content {
+    100% {
+        visibility: visible;
+        opacity: 1;
+        overflow: auto;
+    }
+} */
+
+    .home{
+        display: flex;
+        align-items: center;
+        gap: 5rem;  
+    }
+    .home-detail h1 {
+        font-size:50px;
+        color: white;
+    }
+
+    .home-detail h2 {
+        display: inline-block;
+        font-size: 3.2rem;
+        margin-top: -1rem;
+        color: white;
+    }
+    .home-detail h2 span {
+        position: relative;
+        display: inline-block;
+        color: transparent;
+        -webkit-text-stroke: .07rem var(--main-bg-color);
+        animation: display-text 16s linear infinite;
+        animation-delay: calc(-4s * var(--i));
+    }
+    @keyframes display-text {
+        25%,
+        100% {
+            display: none ;
+        }
+    }
+
+    .home-detail h2 span::before {
+        content: attr(data-text);
+        position: absolute;
+        width: 0;
+        border-right: .2rem solid var(--main-bg-color);
+        color: var(--main-bg-color);
+        white-space: nowrap;
+        overflow: hidden;
+        animation: fill-text 4s linear infinite;
+        animation-delay: calc(0.4s * var(--i));
+    }
+
+    @keyframes fill-text {
+        0%, 10% {
+            width: 0;
+        }
+        70%, 90% {
+            width: 100%;
+        }
+        100% {
+            width: 100%;
+        }
+    }
+    .home-detail p {
+        font-size:1.6rem; 
+        margin: 1rem 0 5rem;
+        color: white;
+    }
+
+    .home-detail .btn-sci{
+        display: flex;
+        align-items: center;
+    }
+
+    .btn{
+        display: inline-block;
+        padding: 1rem 3rem;
+        background: var(--main-bg-color);
+        border: .2rem solid var(--main-bg-color);
+        box-shadow: 0 0 1rem var(--main-bg-color);
+        border-radius: 4rem;
+        font-size: 1.6rem;
+        color: var(--bg-color);
+        font-weight: 500;
+        transition: .5s;
+    }
+    .btn:hover{
+        background: transparent; 
+        color: var(--main-bg-color);
+        box-shadow: none; 
+    }
+    .home-detail .btn-sci .sci{
+        margin-left: 2rem;  
+    }
+
+    .home-detail .btn-sci .sci a {
+        display: inline-block;
+        padding: .8rem;
+        border: .2rem solid var(--main-bg-color); 
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        font-size: 2rem;
+        color: var(--main-bg-color);
+        margin: 0 .8rem;
+        transition: .5s;
+    }
+    .home-detail .btn-sci .sci a:hover{
+        background:var(--main-bg-color);
+        color: var(--bg-color);
+        box-shadow: 0 0 1rem var(--main-bg-color);
+    }
+
+    .home-img .img-box{
+        position: relative;
+        width: 32vw;
+        height: 32vw;
+        border-radius: 50%;
+        padding: .5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .home-img .img-box::before,
+    .home-img .img-box::after{
+        content: '';
+        position: absolute;
+        width: 50rem;
+        height: 50rem;
+        background: conic-gradient(transparent, transparent, transparent, var(--main-bg-color));
+        transform: rotate(0deg);
+        animation: rotate-border 10s linear infinite;
+    }
+    .home-img .img-box::after{
+        animation-delay: -5s; 
+    }
+    @keyframes rotate-border {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .home-img .img-box .img-item {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        background: var(--bg-color);
+        border-radius: 50%;
+        border: .01rem solid var(--bg-color);
+        display: flex;
+        justify-content: center;
+        z-index: 1;
+        overflow: hidden;
+    }
+
+    .home-img .img-box .img-item img {
+        position: absolute;
+        top: 3rem;
+        display: block;
+        width: 85%;
+        object-fit: cover;
+        mix-blend-mode: lighten;
+    }
+
+    .heading{
+        font-size: 4.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .heading span{
+        color: var(--main-bg-color);
+    }
+
+    .services-container{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+        gap: 2rem;
+    }
+
+    .services-container .services-box{
+        padding: 3rem 2.5rem;
+        background: var(--second-bg-color);
+        border: .2rem solid var(--second-bg-color);
+        border-radius: 1rem;
+        transition: .5s;
+    }
+
+    .services-container .services-box:hover{
+        border-color: var(--main-bg-color);
+        transform: scale(1.02);
+    }
+
+    .services-box .icon{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .services-box .icon i{
+        font-size: 4rem;
+        transition: .5s;
+    }
+
+    .services-box:hover .icon :not(a i){
+        color: var(--main-bg-color);
+    }
+
+    .services-box .icon a{
+        display: inline-flex;
+        background: var(--white-bg-color);
+        border-radius: 50%;
+        padding: 1rem;
+        transition: .5s;
+    }
+
+    .services-box:hover .icon a{
+        background: var(--main-bg-color);
+    }
+    .services-box .icon a i{
+        font-size: 3rem;
+        color: var(--bg-color);
+        transform: rotate(225deg);
+    }
+    .services-box .icon a:hover i{
+        transform: rotate(180deg);
+    }
+    .services-box h3{
+        font-size: 3rem;
+        margin: .5rem 0 2rem;
+        transition: .5s;
+    }
+    .services-box:hover h3{
+        color: var(--main-bg-color);
+    }
+    .services-box p{
+        font-size: 1.6rem;
+    }
+
+    .resume-container{
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 5rem;
+    }
+    .resume-box h2{
+        font-size: 4.5rem;
+    }
+    .resume-box p{
+        font-size: 1.6rem;
+    }
+    .resume-box .desc{
+        margin: 2rem 0 2rem;
+    }
+    .resume-box .resume-btn{
+        width: 100%;
+        height: 5.3rem;
+        background: var(--second-bg-color);
+        border: .2rem solid var(--second-bg-color);
+        font-size: 1.6rem;
+        color: var(--white-bg-color);
+        font-weight: 500;
+        margin-bottom: 2em;
+        border-radius: .8rem;
+    }
+
+    .resume-box .resume-btn.active{
+        border-color: var(--main-bg-color);
+        color: var(--main-bg-color);
+    }
+
+    .resume-detail{
+        display: none;
+    }
+
+    .resume-detail.active{
+        display: block; 
+    }
+    .resume-box .heading{
+        font-size: 3.5rem;
+        text-align: left;
+    }
+
+    .resume-list{
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+        gap: 2rem;
+        height: 45rem;  
+        overflow: auto;
+    }
+
+    .resume-list::-webkit-scrollbar{
+        width: .7rem; 
+    }
+
+    .resume-list::-webkit-scrollbar-thumb {
+        background: rgba(0, 0, 0, 0.2);
+        border-radius: 1rem;
+    }
+
+    .resume-list:hover::-webkit-scrollbar-thumb{
+        background: var(--main-bg-color);
+    }
+    .resume-list .resume-item{
+        background: var(--second-bg-color);
+        border-radius: .8rem;
+        padding: 3rem 2.5rem;
+        height: calc((45rem - 2rem) / 2);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .resume-item .year{
+        color: var(--main-bg-color);
+    }
+
+    .resume-item h3{
+        font-size: 2.2rem; 
+    }
+
+    .resume-item .company{
+        position: relative;
+        margin-left: 2rem;
+        margin-bottom: 2rem; 
+    }
+
+    .resume-item .company::before{
+        content: '';
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: .5rem;
+        background: var(--main-bg-color);
+        border-radius: 50%;
+        margin-left: -2rem;
+    }
+
+    .resume-detail.skills .resume-list{
+        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        height: auto;
+        overflow: visible;
+    }
+
+    .resume-detail.skills .resume-item{
+        position: relative;
+        align-items: center;
+    }
+    .resume-detail.skills .resume-item i{
+        font-size: 8.5rem;
+        transition: .5s;
+    }
+    .resume-detail.skills .resume-item:hover i{
+        color: var(--main-bg-color);
+    }
+
+    .resume-detail.skills .resume-item span{
+        position: absolute;
+        top: -20%;
+        background: var(--white-bg-color);
+        color: var(--bg-color);
+        font-size: 1.6rem;
+        padding: .5rem 1rem;
+        border-radius: .6rem;
+        pointer-events: none;
+        opacity: 0;
+        transform: scale(.9);
+        transition: .2s;
+    }
+    .resume-detail.skills .resume-item:hover span{
+        top: -25%;
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    .resume-detail.about .resume-list{
+        height: auto;
+        grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+    }
+
+    .resume-detail.about .resume-item{
+        height: auto;
+        padding: 0 0 .5rem;
+        background: transparent;
+    }
+    .resume-detail.about .resume-item p{
+        color: var(--main-bg-color);
+    }
+
+    .resume-detail.about .resume-item p span{
+        color: var(--white-bg-color);
+        margin-left: 1rem;
+        font-size: 1.8rem;
+    }
+
+    .portfolio-container{
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); 
+        gap: 3rem;
+    }
+
+    .portfolio-detail{
+        display: none;
+    }
+
+    .portfolio-detail.active{
+        display: block; 
+    }
+
+    .portfolio-box .numb {
+        font-size: 8rem;
+        -webkit-text-stroke: .07rem var(--white-bg-color);
+        color: transparent;
+        line-height: 1;
+    }
+
+    .portfolio-box h3{
+        font-size: 3.5rem;
+        margin: .8rem 0 2rem;
+    }
+
+    .portfolio-box p{
+        font-size: 1.6rem;
+    }
+
+    .portfolio-box .tech{
+        margin: 2rem 0;
+        color: var(--main-bg-color);
+        border-bottom: .1rem solid var(--white-bg-color);
+        padding-bottom: 2rem;
+    }
+
+    .portfolio-box .live-github a{
+        position: relative;
+        display: inline-flex;
+        padding: 1.3rem;
+        font-size: 3rem;
+        color: var(--white-bg-color);
+        border-radius: 50%;
+        background: var(--second-bg-color);
+        transition: .5s;
+    }
+
+    .portfolio-box .live-github a:hover{
+        color: var(--main-bg-color);
+    }
+
+    .portfolio-box .live-github a:first-child{
+        margin-right: 1.5rem;
+    }
+
+    .portfolio-box .live-github a:first-child i {
+        transform: rotate(135deg);
+    }
+
+    .portfolio-box .live-github a span {
+        position: absolute;
+        top: -60%;
+        left: 50%;
+        transform: translateX(-50%) scale(.9);
+        font-size: 1.6rem;
+        white-space: nowrap;
+        padding: .5rem 1rem;
+        border-radius: .6rem;
+        pointer-events: none;
+        background: var(--white-bg-color);
+        color: var(--bg-color);
+        opacity: 0;
+        transition: .2s;
+    }
+
+    .portfolio-box .live-github a:hover span{
+        top: -70%;
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    .portfolio-box .portfolio-carousel {
+        width: 100%;
+        height: 45rem;
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+
+    .portfolio-carousel .img-slide {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 100%;
+        gap: 2rem;
+        height: inherit;
+        transition: .5s;
+    }
+
+    .portfolio-carousel .img-item {
+        height: inherit;
+    }
+
+    .portfolio-carousel .img-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 1rem;
+    }
+
+    .portfolio-box .navigation{
+        text-align: right;
+        margin-top: 2rem;
+    }
+
+    .portfolio-box .navigation button{
+        position: relative;
+        bottom: 48px;
+        display: inline-flex;
+        padding: .4rem;
+        background: var(--second-bg-color);
+        border: .2rem solid var(--main-bg-color);
+        border-radius: .6rem;
+        font-size: 4rem;
+        color: var(--main-bg-color);
+        cursor: pointer;
+    }
+
+    .portfolio-box .navigation button.disabled{
+        border-color: var(--second-bg-color);
+        color: var(--disabled-bg-color);
+    }
+
+    .portfolio-box .navigation .arrow-right{
+        margin-left: 1.5rem;
+    }
+
+    .contact-container{
+        display: grid;
+        grid-template-columns: 1fr 1.3fr;
+        gap: 3rem;
+    }
+
+    .contact-container .contact-box:first-child{
+        align-self: center;
+    }
+
+    .contact-box h2{
+        font-size: 4.5rem;
+    }
+
+    .contact-box p{
+        font-size: 1.6rem;
+    }
+
+    .contact-box .desc {
+        margin: 2rem 0 2.5rem;
+    }
+
+    .contact-box .contact-detail{
+        display: flex;
+        align-items: center;
+        margin: 2rem 0;
+    }
+
+    .contact-detail i{
+        display: inline-flex;
+        background: var(--second-bg-color);
+        color: var(--main-bg-color);
+        font-size: 3rem;
+        padding: 1.2rem;
+        border-radius: .6rem;
+        margin-right: 1.5rem;
+    }
+
+    .contact-detail .detail p:first-child{
+        color: var(--main-bg-color);
+    }
+
+    .contact-box form {
+        background: var(--second-bg-color);
+        padding: 2.5rem 3.5rem 3.5rem;
+        border-radius: 1rem;
+        text-align: center
+    }
+
+    .contact-box .heading{
+        font-size: 3.5rem;
+    }
+
+    .contact-box .field-box {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+
+    .contact-box .field-box textarea {
+        grid-column: 1 / -1;
+        resize: none;
+        height: 24rem;
+    }
+
+    .contact-box .field-box input,
+    .contact-box .field-box textarea {
+        padding: 1.5rem;
+        background: var(--bg-color);
+        border: .15rem solid var(--bg-color);
+        border-radius: .6rem;
+        font-size: 1.6rem;
+        color: var(--white-bg-color);
+    }
+
+    .contact-box .field-box input:focus,
+    .contact-box .field-box textarea:focus {
+        border-color: var(--main-bg-color);
+        outline: none;
+    }
+
+    .contact-box .btn {
+        margin-top: 2rem;
+        cursor: pointer;
+    }
+
+    /* QR Code Section */
+    .qr-section {
+        margin-top: 3rem;
+        text-align: center;
+    }
+    
+    .qr-section h3 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        color: var(--main-bg-color);
+    }
+    
+    .qr-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    
+    .qr-code {
+        width: 200px;
+        height: 200px;
+        background: var(--second-bg-color);
+        border-radius: 1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 2rem;
+        border: 2px solid var(--main-bg-color);
+    }
+    
+    .qr-code p {
+        font-size: 1.6rem;
+        color: var(--main-bg-color);
+    }
+    
+    .qr-text {
+        font-size: 1.6rem;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    /* Chatbot Styles */
+    .chatbot-container {
+        position: fixed;
+        bottom: 2rem;
+        right: 2rem;
+        z-index: 1000;
+    }
+    
+    .chatbot-toggle {
+        width: 6rem;
+        height: 6rem;
+        background: var(--main-bg-color);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: 0 0 1rem var(--main-bg-color);
+        transition: .5s;
+    }
+    
+    .chatbot-toggle:hover {
+        transform: scale(1.1);
+    }
+    
+    .chatbot-toggle i {
+        font-size: 3rem;
+        color: var(--bg-color);
+    }
+    
+    .chatbot-window {
+        position: absolute;
+        bottom: 7rem;
+        right: 0;
+        width: 35rem;
+        height: 50rem;
+        background: var(--second-bg-color);
+        border-radius: 1rem;
+        box-shadow: 0 0 1rem rgba(0, 0, 0, 0.3);
+        display: none;
+        flex-direction: column;
+        overflow: hidden;
+    }
+    
+    .chatbot-window.active {
+        display: flex;
+    }
+    
+    .chatbot-header {
+        padding: 1.5rem;
+        background: var(--bg-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .chatbot-header h3 {
+        font-size: 2rem;
+        color: var(--main-bg-color);
+    }
+    
+    .chatbot-close {
+        font-size: 2.5rem;
+        color: var(--white-bg-color);
+        cursor: pointer;
+        transition: .3s;
+    }
+    
+    .chatbot-close:hover {
+        color: var(--main-bg-color);
+    }
+    
+    .chatbot-messages {
+        flex: 1;
+        padding: 1.5rem;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+    
+    .message {
+        max-width: 80%;
+        padding: 1rem 1.5rem;
+        border-radius: 1rem;
+        font-size: 1.4rem;
+        line-height: 1.5;
+    }
+    
+    .bot-message {
+        align-self: flex-start;
+        background: var(--bg-color);
+        color: var(--white-bg-color);
+    }
+    
+    .user-message {
+        align-self: flex-end;
+        background: var(--main-bg-color);
+        color: var(--bg-color);
+    }
+    
+    .chatbot-input {
+        display: flex;
+        padding: 1.5rem;
+        background: var(--bg-color);
+    }
+    
+    .chatbot-input input {
+        flex: 1;
+        padding: 1rem;
+        background: var(--second-bg-color);
+        border-radius: .5rem;
+        font-size: 1.4rem;
+        color: var(--white-bg-color);
+        margin-right: 1rem;
+    }
+    
+    .chatbot-input button {
+        padding: 1rem;
+        background: var(--main-bg-color);
+        border-radius: .5rem;
+        font-size: 1.4rem;
+        color: var(--bg-color);
+        cursor: pointer;
+        transition: .3s;
+    }
+    
+    .chatbot-input button:hover {
+        background: var(--white-bg-color);
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 1200px){
+        header{
+            font-size: 55%;
+        }
+        .home-img .img-box {
+            width: 35rem;
+            height: 35rem;
+        }
+    }
+
+    @media screen and (max-width: 992px) {
+        header{
+            padding: 2rem 4%;
+        }
+        section {
+            padding: 10rem 4% 2rem;
+        }
+        .home-img .img-box {
+            width: 30rem;
+            height: 30rem;
+        }
+    }
+
+    @media screen and (max-width: 810px) {
+        .contact-box .field-box {
+            grid-template-columns: 1fr;
+        }
+        .home-img .img-box {
+            width: 28rem;
+            height: 28rem;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        #menu-icon{
+            display: block;
+        }
+        nav{
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 60%;
+            background: var(--bg-color);
+            border-top: .1rem solid  rgba(0, 0, 0, 2);
+            box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .2);
+            text-align: center;
+            display: none;
+        }
+
+        nav.active{
+            display: block;
+        }
+
+        nav a{
+            display: block;
+            margin: 4rem 0;
+        }
+
+        .home{
+            flex-direction: column-reverse;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .home-img .img-box{
+            width: 32rem;
+            height: 32rem;
+        }
+
+        .resume-container,
+        .portfolio-container,
+        .contact-container{
+            grid-template-columns: 1fr;
+        }
+
+        .resume-container{
+            gap: 3rem;
+        }
+
+        .portfolio-container .portfolio-box:first-child{
+            order: 1;
+        }
+
+        .contact-box .field-box {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        
+        .chatbot-window {
+            width: 30rem;
+            height: 45rem;
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        .home-img .img-box {
+            width: 30rem;
+            height: 30rem;
+        }
+
+        .contact-box .field-box{
+            grid-template-columns: 1fr;
+        }
+        
+        .chatbot-window {
+            width: 28rem;
+            right: -2rem;
+        }
+        
+        .portfolio-container {
+            grid-template-columns: 1fr;
+        }
+        
+        .resume-list {
+            grid-template-columns: 1fr;
+        }
+        
+        .services-container {
+            grid-template-columns: 1fr;
+        }
+    }
+    
+    @media screen and (max-width: 480px) {
+        .home-detail h1 {
+            font-size: 4rem;
+        }
+        
+        .home-detail h2 {
+            font-size: 2.5rem;
+        }
+        
+        .heading {
+            font-size: 3.5rem;
+        }
+        
+        .home-img .img-box {
+            width: 25rem;
+            height: 25rem;
+        }
+        
+        .chatbot-window {
+            width: 25rem;
+            right: -2rem;
+        }
+        
+        .chatbot-container {
+            bottom: 1rem;
+            right: 1rem;
+        }
+    }
+</style>
+<body>
+    <header class="active">
+        <a href="#" class="logo">portfoiio.</a>
+        <i class="bx bx-menu" id="menu-icon"></i>
+        <nav>
+            <a href="#" class="active">Home</a>
+            <a href="#">service</a>
+            <a href="#">Resume</a>
+            <a href="#">portfolio</a>
+            <a href="#">contact</a>
+        </nav>
+    </header>
+
+    <!-- bars background -->
+    <div class="bars-box active">
+        <div class="bar" style="--i:6;"></div>
+        <div class="bar" style="--i:5;"></div>
+        <div class="bar" style="--i:4;"></div>
+        <div class="bar" style="--i:3;"></div>
+        <div class="bar" style="--i:2;"></div>
+        <div class="bar" style="--i:1;"></div>
+    </div>
+    
+    <!-- home section -->
+    <section class="home active">
+        <div class="home-detail">
+            <h1>Yohana simon</h1>
+            <h2>I'm a 
+                <span style="--i:4;" data-text="Coder">Coder</span>
+                <span style="--i:3;" data-text="Yohana">Yohana</span>
+                <span style="--i:2;" data-text="Hacker">Hacker</span>
+                <span style="--i:1;" data-text="Designer">Designer</span>
+            </h2>
+            <p>
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Consequatur saepe quam expedita quibusdam pariatur aliquid, at minus aliquam a assumenda qui quas quod magni porro molestias doloribus officia. Commodi, architecto.
+            </p> 
+            <div class="btn-sci">
+                <a href="" class="btn">Download CV</a>
+                <div class="sci">
+                    <a href="#"><img src="./icons8-github-30.png" alt=""></a>
+                    <a href="#"><img src="./icons8-twitter-circled-30.png" alt=""></a>
+                    <a href="#"><img src="./icons8-linkedin-circled-30.png" alt=""></a>
+                    <a href="#"><img src="./icons8-facebook-30.png" alt=""></a>
+                </div>
+            </div>
+        </div>
+        <div class="home-img">
+            <div class="img-box">
+                <div class="img-item">
+                    <img src="./image copy.png" alt="">
+                </div> 
+            </div>  
+        </div>
+    </section>
+
+    <!-- services section -->
+    <section class="services">
+        <h2 class="heading">my <span>services</span></h2>
+        <div class="services-container">
+            <div class="services-box">
+                <div class="icon">
+                    <i class="bx bx-code-alt "></i>
+                    <a href="#"><i class='bx  bx-arrow-left-stroke'></i> </a>
+                </div>
+                <h3>Web Development</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores quae laudantium odit necessitatibus cumque quasi eveniet, dignissimos molestiae .</p>
+            </div>  
+            <div class="services-box">
+                <div class="icon">
+                    <i class='bx  bx-brush'></i> 
+                    <a href="#"><i class='bx  bx-arrow-left-stroke'></i> </a>
+                </div>
+                <h3>UL/UX Design</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores quae laudantium odit necessitatibus cumque quasi eveniet, dignissimos molestiae.</p>
+            </div>
+            <div class="services-box">
+                <div class="icon">
+                    <i class='bx  bx-palette'    ></i>   
+                    <a href="#"><i class='bx  bx-arrow-left-stroke'></i> </a>
+                </div>
+                <h3>graphic Design</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores quae laudantium odit necessitatibus cumque quasi eveniet, dignissimos molestiae.</p>
+            </div>
+            <div class="services-box">
+                <div class="icon">
+                    <i class='bx  bx-trending-down'    ></i>  
+                    <a href="#"><i class='bx  bx-arrow-left-stroke'></i> </a>
+                </div>
+                <h3>SEO</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores quae laudantium odit necessitatibus cumque quasi eveniet, dignissimos molestiae.</p>
+            </div>
+            <div class="services-box">
+                <div class="icon">
+                    <i class='bx  bx-laptop'    ></i> 
+                    <a href="#"><i class='bx  bx-arrow-left-stroke'></i> </a>
+                </div>
+                <h3>ethical Hacker</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores quae laudantium odit necessitatibus cumque quasi eveniet, dignissimos molestie.</p>
+            </div>
+            <div class="services-box">
+                <div class="icon">
+                    <i class='bx  bx-shield-alt-2'    ></i>  
+                    <a href="#"><i class='bx  bx-arrow-left-stroke'></i> </a>
+                </div>
+                <h3>cyber Security</h3>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores quae laudantium odit necessitatibus cumque quasi eveniet, dignissimos molestiae.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- resume section -->
+    <section class="resume">
+        <div class="resume-container">
+            <div class="resume-box">
+                <h2>why hire me?</h2>  
+                <p class="desc">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. Qui, saepe inventore quidem et debitis consequatur impedit, fugit temporibus praesentium soluta expedita voluptatem tempore dolorem autem! Reprehenderit minus tempore est harum.
+                </p>
+                <button class="resume-btn">Experience</button>
+                <button class="resume-btn">Eduction</button>
+                <button class="resume-btn">Skills</button>
+                <button class="resume-btn">About me</button>
+            </div>
+
+            <div class="resume-box">
+                <div class="resume-detail experience active">
+                    <h2 class="heading">my <span>Experience</span></h2>
+                    <p class="desc">
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sed eius culpa quo laborum repellendus placeat modi id numquam, vitae dignissimos quia amet sequi, incidunt non quis aperiam accusamus rem? Corrupti!
+                    </p>
+                    <div class="resume-list">
+                        <div class="resume-item">
+                            <p class="year">2018 - present</p>
+                            <h3>UI/UX Designer</h3>
+                            <p class="company">MTN</p>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing eli?</p>
+                        </div> 
+
+                        <div class="resume-item">
+                            <p class="year">2019 - present</p>
+                            <h3>graphic Designer</h3>
+                            <p class="company">MTN</p>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing eli?</p>
+                        </div> 
+
+                        <div class="resume-item">
+                            <p class="year">2020 - 2021</p>
+                            <h3>frontend developer</h3>
+                            <p class="company">MTN</p>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing eli?</p>
+                        </div>  
+
+                        <div class="resume-item">
+                            <p class="year">2022 - 2023</p>
+                            <h3>backend developer</h3>
+                            <p class="company">AI</p>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing eli?</p>
+                        </div>  
+
+                        <div class="resume-item">
+                            <p class="year">2023 - 2024</p>
+                            <h3>hacker</h3>
+                            <p class="company">TCM security</p>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing eli?</p>
+                        </div> 
+
+                        <div class="resume-item">
+                            <p class="year">2024 - 2025</p>
+                            <h3>cyber security</h3>
+                            <p class="company">ISC2 security</p>
+                            <p>Lorem, ipsum dolor sit amet consectetur adipisicing eli?</p>
+                        </div>  
+                    </div>
+                </div>
+
+                <div class="resume-detail education">
+                    <h2 class="heading">my <span>Eduction</span></h2>
+                    <p class="desc">
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sed eius culpa quo laborum repellendus placeat modi id numquam, vitae dignissimos quia amet sequi, incidunt non quis aperiam accusamus rem? Corrupti!
+                    </p>
+                    <div class="resume-list">
+                        <div class="resume-item">
+                            <p class="year">2024</p>
+                            <h3>programing course</h3>
+                            <p class="company">online youtube conurse</p>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus totam architecto quod exercitationem dolor r quos.
+                            </p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p class="year">2022 -2023</p>
+                            <h3>web developer Bootcamp</h3>
+                            <p class="company">online conurse platform</p>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus totam architecto quod exercitationem dolor r quos.
+                            </p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p class="year">2020</p>
+                            <h3>certifed wed Development</h3>
+                            <p class="company">online  conurse</p>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus totam architecto quod exercitationem dolor r quos.
+                            </p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p class="year">2018 - 2019</p>
+                            <h3>master & computer science</h3>
+                            <p class="company">TCO online conurse</p>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus totam architecto quod exercitationem dolor r quos.
+                            </p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p class="year">2017 - 2018</p>
+                            <h3>computer learn</h3>
+                            <p class="company">TCO online conurse</p>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus totam architecto quod exercitationem dolor r quos.
+                            </p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p class="year">2016 - 2017</p>
+                            <h3>data science</h3>
+                            <p class="company">TCO online conurse</p>
+                            <p>
+                                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Delectus totam architecto quod exercitationem dolor r quos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-detail skills">
+                    <h2 class="heading">my <span>Skills</span></h2>
+                    <p class="desc">
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sed eius culpa quo laborum repellendus placeat modi id numquam, vitae dignissimos quia amet sequi, incidunt non quis aperiam accusamus rem? Corrupti!
+                    </p>
+                    <div class="resume-list">
+                        <div class="resume-item">
+                            <i class='bx bxl-html5'></i>
+                            <span>HTML5</span>
+                        </div> 
+
+                        <div class="resume-item">
+                            <i class='bx bxl-css3' ></i>
+                            <span>CSS</span>
+                        </div>   
+
+                        <div class="resume-item">
+                            <i class='bx bxl-javascript' ></i>
+                            <span>Javascript</span>
+                        </div> 
+
+                        <div class="resume-item">
+                            <i class='bx bxl-react' ></i>
+                            <span>React</span>
+                        </div>   
+
+                        <div class="resume-item">
+                            <i class='bx bxl-tailwind-css' ></i>
+                            <span>tailwind CSS</span>
+                        </div>  
+
+                        <div class="resume-item">
+                            <i class='bx bxl-nodejs' ></i>
+                            <span>node.js</span>
+                        </div> 
+
+                        <div class="resume-item">
+                            <i class='bx bxl-python' ></i>
+                            <span>Python</span>
+                        </div>
+
+                        <div class="resume-item">
+                            <i class='bx bxl-c-plus-plus' ></i>
+                            <span>C++</span>
+                        </div>  
+                    </div>
+                </div>
+
+                <div class="resume-detail about">
+                    <h2 class="heading">About <span>me</span></h2>
+                    <p class="desc">
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Sed eius culpa quo laborum repellendus placeat modi id numquam, vitae dignissimos quia amet sequi, incidunt non quis aperiam accusamus rem? Corrupti!
+                    </p>
+                    <div class="resume-list">
+                        <div class="resume-item">
+                            <p> Name<span>Yohana simon</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p> Gender<span>Male</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p> Age<span>18 years old</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p>status <span>NO married</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p> <span></span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p> city<span>Kirehe</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p> Nationality <span>sudanese</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p> Experience <span>5+ years</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p>Full Time <span>Available</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p>Freelance <span>Available</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p> phone number<span>(+250)792807588</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p>Email <span>simonyohana597@gmail.com</span></p>
+                        </div>
+
+                        <div class="resume-item">
+                            <p>Languages <span>English, Arabic</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- portfolio section -->
+    <section class="portfolio">
+        <h2 class="heading">Latest <span>project</span></h2> 
+        <div class="portfolio-container">
+            <div class="portfolio-box">
+                <div class="portfolio-detail active">
+                    <p class="numb">01</p>
+                    <h3>frontend project</h3>
+                    <p>
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam earum ducimus, provident necessitatibus ea magni quas molestiae dicta corporis et iure, 
+                        cupiditate sed asperiores, fugiat tenetur? Illo repellendus cupiditate esse.
+                    </p>
+                    <div class="tech">
+                        <p>HTML5, CSS, JavaScript</p> 
+                    </div>
+                    <div class="live-github">
+                        <a href="#"><i class='bx bx-left-arrow-alt' ></i><span>live project</span></a>
+                        <a href="#"><i class='bx bxl-github' ></i><span>Github repository</span></a>
+                    </div>
+                </div>
+
+                <div class="portfolio-detail">
+                    <p class="numb">02</p>
+                    <h3>Full stack project</h3>
+                    <p>
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam earum ducimus, provident necessitatibus ea magni quas molestiae dicta corporis et iure, 
+                        cupiditate sed asperiores, fugiat tenetur? Illo repellendus cupiditate esse.
+                    </p>
+                    <div class="tech">
+                        <p>mongoDB, express, js, React, js, node.js</p> 
+                    </div>
+                    <div class="live-github">
+                        <a href="#"><i class='bx bx-left-arrow-alt' ></i><span>live project</span></a>
+                        <a href="#"><i class='bx bxl-github' ></i><span>Github repository</span></a>
+                    </div>
+                </div>
+
+                <div class="portfolio-detail">
+                    <p class="numb">03</p>
+                    <h3>frontend project</h3>
+                    <p>
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam earum ducimus, provident necessitatibus ea magni quas molestiae dicta corporis et iure, 
+                        cupiditate sed asperiores, fugiat tenetur? Illo repellendus cupiditate esse.
+                    </p>
+                    <div class="tech">
+                        <p>React, js, Tailwind CSS</p> 
+                    </div>
+                    <div class="live-github">
+                        <a href="#"><i class='bx bx-left-arrow-alt' ></i><span>live project</span></a>
+                        <a href="#"><i class='bx bxl-github' ></i><span>Github repository</span></a>
+                    </div>
+                </div>
+
+                <div class="portfolio-detail">
+                    <p class="numb">04</p>
+                    <h3>FULL stack project</h3>
+                    <p>
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam earum ducimus, provident necessitatibus ea magni quas molestiae dicta corporis et iure, 
+                        cupiditate sed asperiores, fugiat tenetur? Illo repellendus cupiditate esse.
+                    </p>
+                    <div class="tech">
+                        <p>mongoDB, express, js, Angularjs, node.js</p> 
+                    </div>
+                    <div class="live-github">
+                        <a href="#"><i class='bx bx-left-arrow-alt' ></i><span>live project</span></a>
+                        <a href="#"><i class='bx bxl-github' ></i><span>Github repository</span></a>
+                    </div>
+                </div>
+
+                <div class="portfolio-detail">
+                    <p class="numb">05</p>
+                    <h3>frontend project</h3>
+                    <p>
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam earum ducimus, provident necessitatibus ea magni quas molestiae dicta corporis et iure, 
+                        cupiditate sed asperiores, fugiat tenetur? Illo repellendus cupiditate esse.
+                    </p>
+                    <div class="tech">
+                        <p>vue.js Tailwind CSS</p> 
+                    </div>
+                    <div class="live-github">
+                        <a href="#"><i class='bx bx-left-arrow-alt' ></i><span>live project</span></a>
+                        <a href="#"><i class='bx bxl-github' ></i><span>Github repository</span></a>
+                    </div>
+                </div>
+
+                <div class="portfolio-detail">
+                    <p class="numb">06</p>
+                    <h3>FULL stack project</h3>
+                    <p>
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam earum ducimus, provident necessitatibus ea magni quas molestiae dicta corporis et iure, 
+                        cupiditate sed asperiores, fugiat tenetur? Illo repellendus cupiditate esse.
+                    </p>
+                    <div class="tech">
+                        <p>mongoDB, express, js, Angularjs, node.js</p> 
+                    </div>
+                    <div class="live-github">
+                        <a href="#"><i class='bx bx-left-arrow-alt' ></i><span>live project</span></a>
+                        <a href="#"><i class='bx bxl-github' ></i><span>Github repository</span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="portfolio-box">
+                <div class="portfolio-carousel">
+                    <div class="img-slide">
+                        <div class="img-item">
+                            <img src="./image.png">
+                        </div>
+                        <div class="img-item">
+                            <img src="./image.png">
+                        </div>
+                        <div class="img-item">
+                            <img src="./image copy.png">
+                        </div>
+                        <div class="img-item">
+                            <img src="./image.png">
+                        </div>
+                        <div class="img-item">
+                            <img src="./image copy.png">
+                        </div>
+                        <div class="img-item">
+                            <img src="./image copy.png">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="navigation">
+                    <button class="arrow-left disabled"><i class='bx bx-chevron-left' ></i></button>
+                    <button class="arrow-right"><i class='bx bx-chevron-right' ></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- contact section -->
+    <section class="contact">
+        <div class="contact-container">
+            <div class="contact-box">
+                <h2>let's work together</h2>
+                <p class="desc">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Sapiente quibusdam autem impedit soluta similique consectetur odit, 
+                    nihil error sit eaque illo nostrum quia in dolores animi vero dicta? Accusantium, magni.
+                </p>
+
+                <div class="contact-detail">
+                    <i class='bx bxs-phone'></i>
+                    <div class="detail">
+                        <p>phone number</p>
+                        <p>(+250) 792807588</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <i class='bx bxs-envelope'></i>
+                    <div class="detail">
+                        <p>Email</p>
+                        <p>simonyohana597@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-detail">
+                    <i class='bx bxs-map'></i>
+                    <div class="detail">
+                        <p>Address</p>
+                        <p>Rwanda mahama </p>
+                    </div>
+                </div>
+                
+                <!-- QR Code Section -->
+                <div class="qr-section">
+                    <h3>Scan to Connect</h3>
+                    <div class="qr-container">
+                        <div class="qr-code">
+                            <p>Your QR Code Here</p>
+                        </div>
+                        <p class="qr-text">Scan this QR code to quickly save my contact information or visit my portfolio website.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <form action="">
+                    <h2 class="heading">Contact <span>Me!</span></h2>
+
+                    <div class="field-box">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="text" placeholder="Phone Number" required>
+                        <input type="text" placeholder="Email subject" required>
+                        <textarea placeholder="Your Message" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle">
+            <i class='bx bx-message-rounded-dots'></i>
+        </div>
+        <div class="chatbot-window">
+            <div class="chatbot-header">
+                <h3>AI Assistant</h3>
+                <div class="chatbot-close">
+                    <i class='bx bx-x'></i>
+                </div>
+            </div>
+            <div class="chatbot-messages">
+                <div class="message bot-message">
+                    Hello! I'm your AI assistant. How can I help you today?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" placeholder="Type your message...">
+                <button><i class='bx bx-send'></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('header nav a')
+        const logolink = document.querySelector('.logo')
+        const sections = document.querySelectorAll('section')
+        const menuIcon = document.querySelector('#menu-icon')
+        const navbar = document.querySelector('header nav')
+
+        menuIcon.addEventListener('click', () => {
+            menuIcon.classList.toggle('bx-x');
+            navbar.classList.toggle('active');
+        });
+
+        const activepage = () => {
+            const header = document.querySelector('.bars-box');
+            const barsBox = document.querySelector('.bars-box');
+
+           barsBox.classList.remove('active');
+            setTimeout(() => {
+                barsBox.classList.add('active')
+            }, 1100);
+
+            navLinks.forEach(link => {
+                link.classList.remove('active')
+            }); 
+
+            barsBox.classList.remove('active');
+            setTimeout(() => {
+                barsBox.classList.add('active')
+            }, 1100);
+
+            sections.forEach(section => {
+                section.classList.remove('active')
+            });
+
+            menuIcon.classList.remove('bx-x');
+            navbar.classList.remove('active');
+        }
+
+        navLinks.forEach((link, idx) => {
+            link.addEventListener('click', () => {
+                if(!link.classList.contains('active')) {
+                    activepage();
+
+                    link.classList.add('active');
+
+                    setTimeout(() => {
+                        sections[idx].classList.add('active');
+                    },1100);
+                }
+            }); 
+        });
+
+        logolink.addEventListener('click', () => {
+            if (!navLinks[0].classList.contains('active')) {
+                activepage();
+
+                navLinks[0].classList.add('active');
+
+                setTimeout(() => {
+                    sections[0].classList.add('active');
+                },1100);
+            }
+        })
+
+        // Resume buttons functionality
+        const resumeBtns = document.querySelectorAll('.resume-btn');
+
+        resumeBtns.forEach((btn, idx) => {
+            btn.addEventListener('click', () => {
+                const resumeDetails = document.querySelectorAll('.resume-detail');
+
+                resumeBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                })
+                btn.classList.add('active');
+
+                resumeDetails.forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                resumeDetails[idx].classList.add('active');
+            });
+        });
+
+        // Portfolio carousel functionality
+        const arrowRight = document.querySelector('.portfolio-box .navigation .arrow-right');
+        const arrowLeft = document.querySelector('.portfolio-box .navigation .arrow-left');
+
+        let index = 0;
+
+        const activeportfolio = () => {
+            const imgSlides = document.querySelectorAll('.portfolio-carousel .img-slide');
+            const portfoliolioDetails = document.querySelectorAll('.portfolio-detail');
+            
+            // Loop through each slide and apply transform
+            imgSlides.forEach((slide) => {
+                slide.style.transform = `translateX(calc(${-index * 100}% - ${index * 2}rem))`;
+
+                portfoliolioDetails.forEach(detail => {
+                    detail.classList.remove('active');
+                });
+                portfoliolioDetails[index].classList.add('active');
+            });
+        }
+
+        arrowRight.addEventListener('click', () => {
+            if(index < 5){
+                index++;
+                arrowLeft.classList.remove('disabled');
+            } else {
+                index = 5;
+                arrowRight.classList.add('disabled');
+            }
+            activeportfolio();
+        });
+
+        arrowLeft.addEventListener('click', () => {
+            if(index > 0){
+                index--;
+                arrowRight.classList.remove('disabled');
+            } else {
+                index = 0;
+                arrowLeft.classList.add('disabled');
+            }
+            activeportfolio();
+        });
+
+        // Chatbot functionality
+        const chatbotToggle = document.querySelector('.chatbot-toggle');
+        const chatbotWindow = document.querySelector('.chatbot-window');
+        const chatbotClose = document.querySelector('.chatbot-close');
+        const chatbotInput = document.querySelector('.chatbot-input input');
+        const chatbotSend = document.querySelector('.chatbot-input button');
+        const chatbotMessages = document.querySelector('.chatbot-messages');
+
+        chatbotToggle.addEventListener('click', () => {
+            chatbotWindow.classList.toggle('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotWindow.classList.remove('active');
+        });
+
+        // Function to add a message to the chat
+        function addMessage(message, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message');
+            messageDiv.classList.add(isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = message;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        // Function to handle sending messages
+        function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                chatbotInput.value = '';
+                
+                // Simulate AI response (replace with actual API call)
+                setTimeout(() => {
+                    const responses = [
+                        "I'm an AI assistant. You can connect me to your preferred AI service API.",
+                        "That's interesting! How can I help you with your portfolio?",
+                        "I'm here to assist visitors to your portfolio. What would you like to know?",
+                        "Feel free to ask me anything about Yohana's services or experience."
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addMessage(randomResponse);
+                }, 1000);
+            }
+        }
+
+        chatbotSend.addEventListener('click', sendMessage);
+        
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Close chatbot when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!chatbotToggle.contains(e.target) && !chatbotWindow.contains(e.target)) {
+                chatbotWindow.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
